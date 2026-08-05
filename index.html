@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法律人 WorkBuddy 实战工作流指南</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Noto Sans SC 字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Phosphor Icons 图标库 -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8; 
+        }
+        .prompt-container {
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .prompt-container:hover .copy-btn {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800 antialiased font-sans">
+
+    <header class="bg-brand-900 text-white pt-16 pb-12 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-4 flex items-center justify-center gap-3">
+                    <i class="ph-fill ph-scales text-brand-500"></i>
+                    WorkBuddy 法律人实战指南
+                </h1>
+                <p class="text-lg text-brand-100 mb-6">
+                    将三大核心工作流拆解到"点哪里、装什么、说什么"的颗粒度。<br/>
+                    照着做就能跑通，所有操作均在 WorkBuddy 桌面客户端完成。
+                </p>
+                <div class="inline-flex items-center bg-brand-800 rounded-full px-4 py-2 text-sm text-brand-50 border border-brand-700">
+                    <i class="ph ph-desktop mr-2"></i> 请确保使用电脑桌面版 WorkBuddy 以获得最佳体验
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="md:w-64 flex-shrink-0 relative">
+            <div class="sticky top-8 bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">目录导览</h3>
+                <nav class="space-y-2">
+                    <a href="#workflow-1" class="flex items-center text-sm text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-lg p-2 transition-colors">
+                        <i class="ph ph-magnifying-glass mr-2 text-lg"></i> 法律类案检索
+                    </a>
+                    <a href="#workflow-2" class="flex items-center text-sm text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-lg p-2 transition-colors">
+                        <i class="ph ph-file-text mr-2 text-lg"></i> 合同自动化审核
+                    </a>
+                    <a href="#workflow-3" class="flex items-center text-sm text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-lg p-2 transition-colors">
+                        <i class="ph ph-books mr-2 text-lg"></i> 长卷宗与论文阅读
+                    </a>
+                    <a href="#summary" class="flex items-center text-sm text-gray-700 hover:text-brand-600 hover:bg-brand-50 rounded-lg p-2 transition-colors">
+                        <i class="ph ph-target mr-2 text-lg"></i> 共用心法总结
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 space-y-12">
+
+            <!-- 工作流一：法律类案检索 -->
+            <section id="workflow-1" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-10 scroll-mt-8">
+                <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                    <div class="bg-blue-100 text-brand-600 p-3 rounded-lg"><i class="ph ph-magnifying-glass text-2xl"></i></div>
+                    <h2 class="text-2xl font-bold text-gray-900">工作流一：法律类案检索</h2>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- 前置准备 -->
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i class="ph-fill ph-wrench text-gray-400"></i> 前置准备（一次性）
+                        </h3>
+                        <div class="bg-gray-50 rounded-xl p-5 space-y-4">
+                            <div>
+                                <h4 class="font-bold text-gray-800">1. 配置双数据库连接器（最关键的一步）</h4>
+                                <p class="text-gray-600 text-sm mt-1">不配数据库，AI 只会"编"案例；配了，它才是真去"查"。</p>
+                                <ul class="list-disc pl-5 mt-2 text-sm text-gray-700 space-y-1">
+                                    <li>打开 WorkBuddy → <strong>设置</strong> → <strong>连接器</strong></li>
+                                    <li>找到 <span class="bg-blue-100 text-blue-800 px-1 rounded">华宇元典法律数据</span> → 点击配置 → 按提示登录授权</li>
+                                    <li>找到 <span class="bg-blue-100 text-blue-800 px-1 rounded">北大法宝·法律智能检索</span> → 同样完成授权</li>
+                                    <li>两个状态都显示"已连接"即可。</li>
+                                </ul>
+                                <div class="mt-3 bg-blue-50 border-l-4 border-blue-400 p-3 text-sm text-blue-800 rounded-r">
+                                    💡 元典案例覆盖全、速度快；北大法宝权威性强、法条格式规范。双库交叉验证，幻觉概率大幅下降。
+                                </div>
+                            </div>
+                            <div class="border-t border-gray-200 pt-4">
+                                <h4 class="font-bold text-gray-800">2.（推荐）安装"类案检索报告"技能</h4>
+                                <p class="text-sm text-gray-700 mt-1">进入 <strong>技能市场</strong> → 搜索"类案检索报告" → 安装。装完后，你只需要说一句话就能触发六步自动化。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作步骤 A -->
+                    <div>
+                        <h3 class="text-lg font-bold text-brand-700 mb-3">方式 A：技能模式（最快，一句话搞定）</h3>
+                        <p class="text-sm text-gray-600 mb-2">把案件材料直接拖进对话框（或口头描述案件），输入这句话：</p>
+                        
+                        <div class="prompt-container relative bg-slate-800 rounded-xl p-4 mb-4 group shadow-inner">
+                            <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded-lg border border-slate-600 transition-colors flex items-center gap-1" onclick="copyText(this)">
+                                <i class="ph ph-copy"></i> 复制
+                            </button>
+                            <pre class="text-green-400 font-mono text-sm whitespace-pre-wrap leading-relaxed">帮我做一份类案检索报告。案件信息如下：{你的案件描述}。请输出可直接向法院提交的标准化报告格式。</pre>
+                        </div>
+                        
+                        <p class="text-sm text-gray-700 mb-2">AI 会自动执行六步：</p>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg overflow-hidden text-sm">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">步骤</th>
+                                        <th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">AI 自动做什么</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr><td class="px-4 py-3 font-medium text-gray-900">1. 案件拆解</td><td class="px-4 py-3 text-gray-600">提取事实、争议焦点、案由 → 转化为检索关键词</td></tr>
+                                    <tr><td class="px-4 py-3 font-medium text-gray-900">2. 制定策略</td><td class="px-4 py-3 text-gray-600">决定先去哪搜、搜什么条件</td></tr>
+                                    <tr><td class="px-4 py-3 font-medium text-gray-900">3. 执行检索</td><td class="px-4 py-3 text-gray-600">分步调用数据库：指导性案例 → 最高法 → 本省高院</td></tr>
+                                    <tr><td class="px-4 py-3 font-medium text-gray-900">4. 类筛筛选</td><td class="px-4 py-3 text-gray-600">三要素比对（事实+争议焦点+法律适用），筛掉不相似的</td></tr>
+                                    <tr><td class="px-4 py-3 font-medium text-gray-900">5. 规则提炼</td><td class="px-4 py-3 text-gray-600">摘录"本院认为"，归纳裁判规则，统计司法倾向</td></tr>
+                                    <tr><td class="px-4 py-3 font-medium text-gray-900">6. 生成报告</td><td class="px-4 py-3 text-gray-600">输出：检索概况 + 类案总表 + 裁判观点 + 分析建议</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2 italic">你只需要等 20-40 分钟，然后复核 5 分钟。</p>
+                    </div>
+
+                    <!-- 操作步骤 B -->
+                    <div class="border-t border-gray-100 pt-6">
+                        <h3 class="text-lg font-bold text-brand-700 mb-3">方式 B：交互模式（不想装技能，或想精确控制）</h3>
+                        <p class="text-sm text-gray-600 mb-3">适合你想逐步干预、精确控制检索范围的场景。核心是 5 段式 Prompt。发送前请确认开启了 <span class="bg-gray-200 px-1 rounded">@中文法律咨询团</span> 且 <span class="bg-gray-200 px-1 rounded">元典 MCP</span> 在线。</p>
+                        
+                        <div class="prompt-container relative bg-slate-800 rounded-xl p-4 group shadow-inner">
+                            <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded-lg border border-slate-600 transition-colors flex items-center gap-1" onclick="copyText(this)">
+                                <i class="ph ph-copy"></i> 复制
+                            </button>
+                            <pre class="text-green-400 font-mono text-sm whitespace-pre-wrap leading-relaxed">【角色】你是一名执业10年的民商事律师，擅长以元典裁判文书库进行类案检索。
+【任务】请检索与本案相关的类案，并生成类案检索报告。
+【背景】（本案信息）
+- 案由：买卖合同纠纷
+- 争议焦点：违约金是否过高（合同约定日万分之五…）
+- 管辖：广州市天河区人民法院（一审）+ 广州市中级人民法院（二审）
+- 类案用途：作为二审代理意见附件
+【约束】
+- 检索范围：①同一法院占比40-60% ②同一省市占比20-40% ③北上广深≤20%
+- 裁判时间：优先近3年（2023-01-01至今），可参考3-5年
+- 检索数量：不少于15篇
+- 每篇必须含6个字段：案号/法院/裁判日期/基本案情/裁判要旨/裁判结果
+- 禁止虚构案例：每篇必查原文核验
+【输出】生成.docx文件，文件名："类案检索报告-买卖合同纠纷-广州-2026-07.docx"</pre>
+                        </div>
+                    </div>
+
+                    <!-- 警告提示 -->
+                    <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-xl mt-6">
+                        <h4 class="font-bold text-red-800 flex items-center gap-2 mb-2">
+                            <i class="ph-fill ph-warning"></i> ⚠️ 类案检索的四条硬约束（C1-C4）
+                        </h4>
+                        <p class="text-sm text-red-700 mb-2">不管用哪种方式，最后律师必须守这四条底线：</p>
+                        <ul class="list-none text-sm text-red-700 space-y-1">
+                            <li><strong class="text-red-800">C1 地域约束：</strong>优先同法院/同省市类案，异地类案法官不认</li>
+                            <li><strong class="text-red-800">C2 时间约束：</strong>近 3 年优先，5 年前不纳入</li>
+                            <li><strong class="text-red-800">C3 质量门槛：</strong>至少 10 篇类案，每篇 6 字段齐全</li>
+                            <li><strong class="text-red-800">C4 防幻觉：</strong>AI 归纳的裁判要旨必须对照裁判文书原文核实，报告末尾标注"本报告由 AI 辅助生成，经律师逐篇核对后使用"</li>
+                        </ul>
+                        <p class="text-sm font-bold text-red-900 mt-3 bg-red-100 p-2 rounded">⚠️ 这一步省不得。一旦对方律师抓到归纳错误，类案报告就从"有力证据"变成"执业污点"。</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 工作流二：合同自动化审核 -->
+            <section id="workflow-2" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-10 scroll-mt-8">
+                <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                    <div class="bg-emerald-100 text-emerald-600 p-3 rounded-lg"><i class="ph ph-file-text text-2xl"></i></div>
+                    <h2 class="text-2xl font-bold text-gray-900">工作流二：合同自动化审核</h2>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- 前置准备 -->
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i class="ph-fill ph-wrench text-gray-400"></i> 前置准备
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                                <h4 class="font-bold text-sm text-gray-800 mb-2">1. 安装合同审查技能</h4>
+                                <ul class="list-disc pl-5 text-sm text-gray-600 space-y-1">
+                                    <li><code>contract-review</code>（合同审查）</li>
+                                    <li><code>dispute-and-performance-risk</code>（争议与履约风险识别）</li>
+                                    <li><code>legal-terminology</code>（法律术语校准）</li>
+                                </ul>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-4 border border-gray-100">
+                                <h4 class="font-bold text-sm text-gray-800 mb-2">2. 敏感文件处理原则</h4>
+                                <ul class="list-disc pl-5 text-sm text-gray-600 space-y-1 text-red-600">
+                                    <li>客户原始合同留本地，不上传云端</li>
+                                    <li>WorkBuddy 在本地读取 → 本地分析 → 报告输出到本地</li>
+                                    <li>或用"甲方/乙方/XX金额"脱敏后再上传</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 bg-emerald-50 rounded-xl p-4 border border-emerald-100">
+                            <h4 class="font-bold text-sm text-emerald-800 mb-2">3.（推荐）搭建 ima 合同审核知识库</h4>
+                            <p class="text-xs text-emerald-700 mb-2">访问 ima.qq.com 创建"合同审核知识库"，分四类上传：</p>
+                            <table class="min-w-full text-xs text-left text-emerald-900 bg-white rounded border border-emerald-200">
+                                <tbody>
+                                    <tr class="border-b border-emerald-100"><td class="px-2 py-1 font-bold w-1/4">法规判例库</td><td class="px-2 py-1">民法典合同编、最高院指导案例等</td></tr>
+                                    <tr class="border-b border-emerald-100"><td class="px-2 py-1 font-bold">模板条款库</td><td class="px-2 py-1">按"付款/违约/IP/争议解决"打标签</td></tr>
+                                    <tr class="border-b border-emerald-100"><td class="px-2 py-1 font-bold">审核规则库</td><td class="px-2 py-1">团队内部审核清单</td></tr>
+                                    <tr><td class="px-2 py-1 font-bold">知识沉淀库</td><td class="px-2 py-1">每次审完的脱敏记录，越用越专业</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 操作步骤 -->
+                    <div>
+                        <h3 class="text-lg font-bold text-emerald-700 mb-4">操作步骤</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">1</div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">新建 Craft 模式对话</h4>
+                                    <p class="text-sm text-gray-600">合同文本长，Craft 模式最适合处理（上下文更完整）。</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">2</div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">上传合同</h4>
+                                    <p class="text-sm text-gray-600 mb-1">把合同 PDF/Word 直接拖拽到输入框。</p>
+                                    <p class="text-xs bg-yellow-50 text-yellow-800 p-2 rounded border border-yellow-200">💡 务必上传完整合同文本，不要只贴关键条款——否则 AI 无法判断条款间的逻辑冲突。</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">3</div>
+                                <div class="w-full">
+                                    <h4 class="font-bold text-gray-800 mb-2">发送审查指令</h4>
+                                    
+                                    <div class="grid grid-cols-1 gap-4">
+                                        <div class="prompt-container relative bg-slate-800 rounded-xl p-4 group shadow-inner">
+                                            <div class="text-xs text-slate-400 mb-2 uppercase tracking-wider border-b border-slate-700 pb-1">单份深度审查模板</div>
+                                            <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded-lg border border-slate-600 transition-colors flex items-center gap-1" onclick="copyText(this, 1)">
+                                                <i class="ph ph-copy"></i> 复制
+                                            </button>
+                                            <pre class="text-green-400 font-mono text-sm whitespace-pre-wrap leading-relaxed">请审查以下合同条款，输出审查意见。
+合同类型：[采购合同/销售合同/劳务合同/NDA等]
+审查重点：[如：赔偿条款/保密条款/知识产权归属/违约责任等]
+合同文本：[粘贴脱敏后的合同内容]
+
+输出要求：
+1. 合同结构概览（包含哪些主要条款）
+2. 关键条款审查（逐条分析，标注风险等级：🔴高风险/🟡中风险/🟢无风险）
+3. 修改建议（针对有风险的条款，给出具体修改方案）
+4. 缺失条款检查（建议补充但合同中未包含的条款）
+5. 谈判策略建议（哪些条款必须坚持、哪些可以妥协）</pre>
+                                        </div>
+
+                                        <div class="prompt-container relative bg-slate-800 rounded-xl p-4 group shadow-inner">
+                                            <div class="text-xs text-slate-400 mb-2 uppercase tracking-wider border-b border-slate-700 pb-1">批量审查模板（多份合同时）</div>
+                                            <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-3 py-1.5 rounded-lg border border-slate-600 transition-colors flex items-center gap-1" onclick="copyText(this, 1)">
+                                                <i class="ph ph-copy"></i> 复制
+                                            </button>
+                                            <pre class="text-green-400 font-mono text-sm whitespace-pre-wrap leading-relaxed">请帮我审查"合同文件夹"中的所有合同，逐份生成审查摘要，
+标注风险等级（高/中/低），并汇总到一个Excel表格中，
+保存命名为"合同审查汇总_当前日期.xlsx"。</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">4</div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">AI 自动执行</h4>
+                                    <p class="text-sm text-gray-600">WorkBuddy 会逐条比对标准模板、识别风险条款、提示遗漏，最终输出 Word 审查报告 + Excel 风险清单。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-yellow-100 text-yellow-700 flex items-center justify-center font-bold">5</div>
+                                <div class="w-full">
+                                    <h4 class="font-bold text-gray-800 mb-2">二次校验（重要合同必做）</h4>
+                                    <p class="text-sm text-gray-600 mb-2">拿到报告后，追加一句：</p>
+                                    <div class="prompt-container relative bg-slate-800 rounded-xl p-3 group shadow-inner">
+                                        <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-2 py-1 rounded border border-slate-600" onclick="copyText(this)">复制</button>
+                                        <pre class="text-green-400 font-mono text-sm">对照《民法典》合同编和《公司法》现行条文，复核一遍术语。</pre>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">这一句能形成二次校验，避免 AI 引用已失效的《合同法》表述。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-8 h-8 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold">6</div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">人工复核</h4>
+                                    <p class="text-sm text-gray-600">按风险等级优先处理：先看高风险 → 中风险 → 低风险。</p>
+                                    <p class="text-sm font-bold text-red-700 mt-2 bg-red-50 p-2 rounded border-l-2 border-red-500">⚠️ AI 审查仅作初审参考，重要合同务必人工复核。高度定制化的复杂合同（如投融资协议）不能替代专业律师判断。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 工作流三：辅助论文与长卷宗阅读 -->
+            <section id="workflow-3" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-10 scroll-mt-8">
+                <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                    <div class="bg-purple-100 text-purple-600 p-3 rounded-lg"><i class="ph ph-books text-2xl"></i></div>
+                    <h2 class="text-2xl font-bold text-gray-900">工作流三：辅助论文与长卷宗阅读</h2>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- 前置准备 -->
+                    <div class="bg-purple-50 rounded-xl p-5 border border-purple-100">
+                        <h3 class="text-sm font-bold text-purple-800 mb-2">前置准备</h3>
+                        <p class="text-sm text-gray-700 mb-2">1. 安装 <code>paper-quick-reader</code> 技能（如已安装）</p>
+                        <p class="text-sm text-gray-700">2. 长文档（20 页以上）建议开启 <strong class="text-purple-700">Max 完整上下文模式</strong>：</p>
+                        <ul class="list-disc pl-5 text-sm text-gray-600 mt-1 mb-2">
+                            <li>对话窗口右上角设置 → 模型上下文策略 → 切换为 Max 完整上下文模式</li>
+                            <li>关闭自动摘要、关闭自动上下文压缩</li>
+                        </ul>
+                        <p class="text-xs text-gray-500">代价：积分消耗更高，但能完整保留全部文档上下文，避免细节遗漏。</p>
+                    </div>
+
+                    <!-- 三档深度阅读 -->
+                    <div>
+                        <h3 class="text-lg font-bold text-purple-700 mb-4">三档深度阅读实操</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- 第一档 -->
+                            <div class="border-l-4 border-purple-300 pl-4">
+                                <h4 class="font-bold text-gray-800">🔹 第一档：裸读（Skim）—— 快速了解全貌</h4>
+                                <p class="text-sm text-gray-600 mb-2">适用：第一次接触这份文献，先建立全局认知。直接把文件拖进输入框发送：</p>
+                                <div class="prompt-container relative bg-slate-800 rounded-lg p-3 group">
+                                    <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-2 py-1 rounded border border-slate-600" onclick="copyText(this)">复制</button>
+                                    <pre class="text-green-400 font-mono text-sm">请完整阅读这份文档，用 300 字以内总结全文核心内容。</pre>
+                                </div>
+                            </div>
+
+                            <!-- 第二档 -->
+                            <div class="border-l-4 border-purple-500 pl-4">
+                                <h4 class="font-bold text-gray-800">🔹 第二档：引导（Guided）—— 分层拆解长文档</h4>
+                                <p class="text-sm text-gray-600 mb-2">面对 20 页以上的文档，一次性总结容易遗漏关键节点，推荐三步递进法：</p>
+                                <div class="prompt-container relative bg-slate-800 rounded-lg p-3 group">
+                                    <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-2 py-1 rounded border border-slate-600" onclick="copyText(this)">复制</button>
+                                    <pre class="text-green-400 font-mono text-sm whitespace-pre-wrap leading-relaxed">第一步 · 拆结构：
+请识别本文档的章节标题与层级关系，列出完整目录树。
+
+第二步 · 分章节提问：
+请聚焦"第四章 风险应对措施"部分，提取 3 条可落地的具体方案，每条不超过 50 字。
+
+第三步 · 整合输出：
+将上述各章节提取结果，合并为一份带编号的执行要点清单，去除重复项，保留原始责任主体和时间节点。</pre>
+                                </div>
+                            </div>
+
+                            <!-- 第三档 -->
+                            <div class="border-l-4 border-purple-700 pl-4">
+                                <h4 class="font-bold text-gray-800">🔹 第三档：精读（Deep-dive）—— 按身份与场景定制</h4>
+                                
+                                <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="prompt-container relative bg-slate-800 rounded-lg p-3 group">
+                                        <div class="text-xs text-slate-400 mb-1">汇报型总结：</div>
+                                        <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-2 py-1 rounded border border-slate-600" onclick="copyText(this, 1)">复制</button>
+                                        <pre class="text-green-400 font-mono text-xs whitespace-pre-wrap">你是集团办公室主任，请将这份子公司半年度经营分析报告，浓缩为一页PPT文案，包含：1个总体判断、3项核心指标变化、2个突出风险、1条建议，语言简洁有力，禁用"可能""大概"等模糊词。</pre>
+                                    </div>
+                                    <div class="prompt-container relative bg-slate-800 rounded-lg p-3 group">
+                                        <div class="text-xs text-slate-400 mb-1">执行层待办：</div>
+                                        <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-2 py-1 rounded border border-slate-600" onclick="copyText(this, 1)">复制</button>
+                                        <pre class="text-green-400 font-mono text-xs whitespace-pre-wrap">你是项目执行助理，请从这份跨部门协作会议纪要中，提取所有明确分配给"技术部"的行动项，格式为：【任务】【截止日】【交付物】，未注明日期的统一标为"待确认"。</pre>
+                                    </div>
+                                    <div class="prompt-container relative bg-slate-800 rounded-lg p-3 group md:col-span-2">
+                                        <div class="text-xs text-slate-400 mb-1">论文精读（法律文献专用）：</div>
+                                        <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white text-xs px-2 py-1 rounded border border-slate-600" onclick="copyText(this, 1)">复制</button>
+                                        <pre class="text-green-400 font-mono text-xs whitespace-pre-wrap">请以"博导审稿视角"精读这篇文献，对每一章节：1. 引用原文（标注页码） 2. 给出批判性分析（agree/question/complement） 3. 指出方法论可复用之处与研究空白</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 附加技巧与警告 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                            <h4 class="font-bold text-gray-800 text-sm mb-2">💡 多篇对比阅读</h4>
+                            <p class="text-xs text-gray-600 mb-2">支持同时上传多个文档进行对比分析：</p>
+                            <div class="prompt-container relative bg-slate-800 rounded p-2 group">
+                                <button class="copy-btn bg-slate-700 text-white text-[10px] px-2 py-0.5 rounded" onclick="copyText(this)">复制</button>
+                                <pre class="text-green-400 font-mono text-xs whitespace-pre-wrap">对比这两个版本的《股权转让协议》有什么不同，重点标注：条款增删、表述变化、风险转移点。</pre>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-red-50 rounded-xl p-4 border border-red-200">
+                            <h4 class="font-bold text-red-800 text-sm mb-2 flex items-center gap-1"><i class="ph-fill ph-shield-warning"></i> 防幻觉审计（关键）</h4>
+                            <p class="text-xs text-red-700 mb-2">不管哪一档，最后都要加这条硬约束：</p>
+                            <div class="prompt-container relative bg-red-900 rounded p-2 group">
+                                <button class="copy-btn bg-red-700 text-white text-[10px] px-2 py-0.5 rounded" onclick="copyText(this)">复制</button>
+                                <pre class="text-red-100 font-mono text-xs whitespace-pre-wrap">所有结论必须标注来源章节/页码，绝不编造；不出现未证实的数据和数字。</pre>
+                            </div>
+                            <p class="text-xs text-red-700 mt-2">AI 输出的每一条要点，都应该能追溯到原文的具体位置。如果它给不出，这条信息就不能用。</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 总结心法 -->
+            <section id="summary" class="bg-slate-900 rounded-2xl shadow-lg p-6 md:p-10 text-white mb-20 scroll-mt-8">
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-700 pb-4">
+                    <div class="bg-slate-800 text-yellow-400 p-3 rounded-lg"><i class="ph ph-target text-2xl"></i></div>
+                    <h2 class="text-2xl font-bold">🎯 三个工作流的共用心法</h2>
+                </div>
+                
+                <p class="text-xl font-light text-slate-300 mb-6 text-center">"AI 跑流程，人来守底线。"</p>
+
+                <div class="overflow-x-auto mb-8">
+                    <table class="min-w-full text-sm text-left text-slate-300 border border-slate-700 rounded-lg overflow-hidden">
+                        <thead class="bg-slate-800 text-slate-100">
+                            <tr>
+                                <th class="px-4 py-3 font-bold border-b border-slate-700">工作流</th>
+                                <th class="px-4 py-3 font-bold border-b border-slate-700">AI 负责</th>
+                                <th class="px-4 py-3 font-bold border-b border-slate-700 text-yellow-400">律师/法务必须人工复核</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-700">
+                            <tr class="hover:bg-slate-800/50">
+                                <td class="px-4 py-3 font-medium text-white">类案检索</td>
+                                <td class="px-4 py-3">检索、提取、归纳、生成报告</td>
+                                <td class="px-4 py-3 text-yellow-200">裁判要旨对照原文核实、案号真实性</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/50">
+                                <td class="px-4 py-3 font-medium text-white">合同审查</td>
+                                <td class="px-4 py-3">风险识别、条款比对、修改建议</td>
+                                <td class="px-4 py-3 text-yellow-200">高风险条款的最终判断、谈判策略</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/50">
+                                <td class="px-4 py-3 font-medium text-white">长文档阅读</td>
+                                <td class="px-4 py-3">摘要、提炼、结构化</td>
+                                <td class="px-4 py-3 text-yellow-200">关键引用的页码追溯、法律结论的准确性</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-brand-900/50 border border-brand-700 p-5 rounded-xl text-center">
+                    <p class="text-lg font-medium text-brand-100 mb-3">
+                        跑通这套流程后，类案检索从 1-2 个工作日压缩到 <strong class="text-white">20 分钟</strong>（其中 15 分钟是你的人工核验），合同初审从 3 小时压缩到 <strong class="text-white">20 分钟</strong>。
+                    </p>
+                    <p class="text-sm text-slate-400">
+                        你现在手上有没有具体的案件或合同想试跑？把案由和争议焦点准备好，直接在 WorkBuddy 里开启你的实战吧！
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // 复制文本到剪贴板的兼容性方法
+        function copyText(buttonElement, isPreChild = false) {
+            // 找到包含文本的 <pre> 元素
+            let preElement = buttonElement.nextElementSibling;
+            if(isPreChild) {
+                // 如果 DOM 结构不同，可能需要特定的查找逻辑，这里确保找对节点
+                let parent = buttonElement.parentElement;
+                preElement = parent.querySelector('pre');
+            }
+            
+            if (!preElement) return;
+
+            const textToCopy = preElement.innerText;
+            
+            // 使用 execCommand 作为备用 (以防 iFrame 限制 navigator.clipboard)
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            
+            // 防止滚动
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    // 改变按钮状态给用户反馈
+                    const originalHTML = buttonElement.innerHTML;
+                    buttonElement.innerHTML = '<i class="ph ph-check text-green-400"></i> 已复制';
+                    buttonElement.classList.add('border-green-500');
+                    
+                    setTimeout(() => {
+                        buttonElement.innerHTML = originalHTML;
+                        buttonElement.classList.remove('border-green-500');
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Oops, unable to copy', err);
+            }
+
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
